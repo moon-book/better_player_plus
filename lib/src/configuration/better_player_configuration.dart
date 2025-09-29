@@ -117,6 +117,12 @@ class BetterPlayerConfiguration {
   ///Default value is false.
   final bool useRootNavigator;
 
+  ///resolution
+  final int? maxInitResolution;
+
+  /// route name của màn fullscreen, sử dụng để control ko hiện noti khi đang ở trong màn fullscreen.
+  final String? fullScreenRouteName;
+
   const BetterPlayerConfiguration({
     this.aspectRatio,
     this.autoPlay = false,
@@ -152,6 +158,8 @@ class BetterPlayerConfiguration {
     this.autoDispose = true,
     this.expandToFill = true,
     this.useRootNavigator = false,
+    this.maxInitResolution,
+    this.fullScreenRouteName,
   });
 
   BetterPlayerConfiguration copyWith({
@@ -184,6 +192,8 @@ class BetterPlayerConfiguration {
     bool? autoDispose,
     bool? expandToFill,
     bool? useRootNavigator,
+    int? maxInitResolution,
+    String? fullScreenRouteName,
   }) {
     return BetterPlayerConfiguration(
       aspectRatio: aspectRatio ?? this.aspectRatio,
@@ -209,12 +219,13 @@ class BetterPlayerConfiguration {
       rotation: rotation ?? this.rotation,
       playerVisibilityChangedBehavior: playerVisibilityChangedBehavior ?? this.playerVisibilityChangedBehavior,
       translations: translations ?? this.translations,
-      autoDetectFullscreenDeviceOrientation:
-          autoDetectFullscreenDeviceOrientation ?? this.autoDetectFullscreenDeviceOrientation,
+      autoDetectFullscreenDeviceOrientation: autoDetectFullscreenDeviceOrientation ?? this.autoDetectFullscreenDeviceOrientation,
       handleLifecycle: handleLifecycle ?? this.handleLifecycle,
       autoDispose: autoDispose ?? this.autoDispose,
       expandToFill: expandToFill ?? this.expandToFill,
       useRootNavigator: useRootNavigator ?? this.useRootNavigator,
+      maxInitResolution: maxInitResolution ?? this.maxInitResolution,
+      fullScreenRouteName: fullScreenRouteName ?? this.fullScreenRouteName,
     );
   }
 }

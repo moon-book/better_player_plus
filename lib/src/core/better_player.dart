@@ -189,7 +189,7 @@ class _BetterPlayerState extends State<BetterPlayer> with WidgetsBindingObserver
 
   Future<dynamic> _pushFullScreenWidget(BuildContext context) async {
     final TransitionRoute<void> route = PageRouteBuilder<void>(
-      settings: const RouteSettings(),
+      settings: RouteSettings(name: _betterPlayerConfiguration.fullScreenRouteName),
       pageBuilder: _fullScreenRoutePageBuilder,
     );
 

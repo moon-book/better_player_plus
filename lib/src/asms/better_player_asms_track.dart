@@ -27,6 +27,18 @@ class BetterPlayerAsmsTrack {
     return BetterPlayerAsmsTrack('', 0, 0, 0, 0, '', '');
   }
 
+  factory BetterPlayerAsmsTrack.fromJson(Map<String, dynamic> json) {
+    return BetterPlayerAsmsTrack(
+      json['id'] as String?,
+      json['width'] as int?,
+      json['height'] as int?,
+      json['bitrate'] as int?,
+      json['frameRate'] as int?,
+      json['codecs'] as String?,
+      json['mimeType'] as String?,
+    );
+  }
+
   @override
   bool operator ==(Object other) {
     return other is BetterPlayerAsmsTrack &&

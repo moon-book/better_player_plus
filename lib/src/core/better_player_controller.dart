@@ -258,7 +258,51 @@ class BetterPlayerController {
 
     ///Process data source
     await _setupDataSource(betterPlayerDataSource);
-    setTrack(BetterPlayerAsmsTrack.defaultTrack());
+    _setupMaxInitResolution();
+    setTrack(defaultTrack);
+  }
+
+  BetterPlayerAsmsTrack defaultTrack = BetterPlayerAsmsTrack.defaultTrack();
+
+  void _setupMaxInitResolution() {
+    if (betterPlayerConfiguration.maxInitResolution != null && betterPlayerConfiguration.maxInitResolution! > 0) {
+      final maxInitResolution = betterPlayerConfiguration.maxInitResolution!;
+
+      BetterPlayerAsmsTrack? selectedTrack = null;
+
+      BetterPlayerAsmsTrack? minTrack = null;
+
+      for (var i = 0; i < _betterPlayerAsmsTracks.length; i++) {
+        final track = _betterPlayerAsmsTracks[i];
+
+        if (track.height == maxInitResolution || track.width == maxInitResolution) {
+          defaultTrack = track;
+
+          return;
+        }
+
+        final height = track.height ?? 0;
+        final width = track.width ?? 0;
+
+        ///Track auto => ignore
+        if (height == 0 || width == 0 || track.bitrate == 0) {
+          continue;
+        }
+
+        ///Tìm kiếm track phù hợp
+        ///Thứ tự Ưu tiên:
+        ///1. Track có resolution nhỏ hơn gần nhất so với thiết lập
+        ///2: Track có resolution nhỏ nhất
+        if ((height < maxInitResolution || width < maxInitResolution) &&
+            (selectedTrack == null || (selectedTrack.width ?? 0) * (selectedTrack.height ?? 0) < width * height)) {
+          selectedTrack = track;
+        } else if (minTrack == null || (minTrack.width ?? 0) * (minTrack.height ?? 0) > width * height) {
+          minTrack = track;
+        }
+      }
+
+      defaultTrack = selectedTrack ?? minTrack ?? BetterPlayerAsmsTrack.defaultTrack();
+    }
   }
 
   ///Configure subtitles based on subtitles source.
@@ -978,7 +1022,6 @@ class BetterPlayerController {
   ///Setup overridden fit.
   void setOverriddenFit(BoxFit fit) {
     _overriddenFit = fit;
-    _postControllerEvent(BetterPlayerControllerEvent.setFit);
   }
 
   ///Get fit used in current video. If fit is null, then fit from

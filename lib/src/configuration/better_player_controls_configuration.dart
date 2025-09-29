@@ -161,6 +161,9 @@ class BetterPlayerControlsConfiguration {
   ///Color of text in bottom modal sheet used for overflow menu items.
   final Color overflowModalTextColor;
 
+  /// Sử dụng để config ẩn/hiện loading widget default của better player
+  final bool useDefaultLoadingWidget;
+
   const BetterPlayerControlsConfiguration({
     this.controlBarColor = Colors.black87,
     this.textColor = Colors.white,
@@ -213,6 +216,7 @@ class BetterPlayerControlsConfiguration {
     this.backgroundColor = Colors.black,
     this.overflowModalColor = Colors.white,
     this.overflowModalTextColor = Colors.black,
+    this.useDefaultLoadingWidget = true,
   });
 
   factory BetterPlayerControlsConfiguration.white() {
